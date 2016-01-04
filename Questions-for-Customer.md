@@ -1,0 +1,4 @@
+- Max number of skills per student
+- Max number of preference per student
+- Max number of required skills per course
+- Max number of preferences per instructor
