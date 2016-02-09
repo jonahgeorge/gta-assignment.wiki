@@ -3,3 +3,32 @@
 ![img_4641](https://cloud.githubusercontent.com/assets/2058205/12896016/800eff26-ce54-11e5-988b-2589a61d3fd5.JPG)
 ![img_7093](https://cloud.githubusercontent.com/assets/2058205/12896014/800cfe56-ce54-11e5-8541-cbd18bad63cd.JPG)
 ![img_8588](https://cloud.githubusercontent.com/assets/2058205/12896015/800ebdf4-ce54-11e5-8df5-ac4abaf896f4.JPG)
+
+```dot
+digraph models_diagram {
+    edge [arrowhead=none];
+
+    "Department" -> "Course"
+
+    "Section" -> "Course"
+    "Section" -> "Instructor"
+    "Section" -> "Term"
+
+    "Student::Skill" -> "Skill"
+    "Student::Skill" -> "Student"
+
+    "Student::Preference" -> "Student"
+    "Student::Preference" -> "Section"
+    "Student::Preference" -> "Term"
+
+    "Section::RequiredSkill" -> "Section"
+    "Section::RequiredSkill" -> "Skill"
+    "Section::RequiredSkill" -> "Instructor"
+
+    "Instructor::Preference" -> "Instructor"
+    "Instructor::Preference" -> "Term"
+    "Instructor::Preference" -> "Section"
+    "Instructor::Preference" -> "Student"
+}
+```
+ 
