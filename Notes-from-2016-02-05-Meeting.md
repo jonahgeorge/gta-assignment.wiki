@@ -31,4 +31,6 @@ digraph models_diagram {
     "Instructor::Preference" -> "Student"
 }
 ```
+
+<img width="866" alt="screen shot 2016-02-09 at 11 29 06 am" src="https://cloud.githubusercontent.com/assets/2058205/12928112/8c87449e-cf20-11e5-9f56-c25f8781b750.png">
  
