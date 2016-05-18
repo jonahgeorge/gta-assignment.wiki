@@ -9,18 +9,26 @@ Install the following dependencies via your system package manager:
 
 ## Development Environment
 
+```sh
+# Modify contents as needed
+cp .env.sample .env 
+
+# Install application's Ruby dependencies
+bundle install 
+
+# Creates application database
+foreman run rake db:create 
+
+# Runs pending migration against application database
+foreman run rake db:migrate 
+
+# Parse Procfile and runs the commands
+foreman start 
+```
+
 All config variables are exposed via environment variables that are stored in `.env`.
 The `foreman` command auto-loads `.env` into whichever command you pass into it. ie.
 `foreman run rails c` will load the correct `DATABASE_URL`. An example of what your `.env` file should look like can be seen at `.env.sample`.
-
-Setup:
-```sh
-cp .env.sample .env # Modify contents as needed
-bundle install # Install application's Ruby dependencies
-foreman run rake db:create # Creates application database
-foreman run rake db:migrate # Runs pending migration against application database
-foreman start # Parse Procfile and Runs the commands
-```
 
 Further Reading:
 - https://devcenter.heroku.com/articles/heroku-local
