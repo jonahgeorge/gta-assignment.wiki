@@ -9,15 +9,12 @@ Install the following dependencies via your system package manager:
 
 ## Development Environment
 
-https://devcenter.heroku.com/articles/heroku-local
-http://12factor.net
-
 All config variables are exposed via environment variables that are stored in `.env`.
 The `foreman` command auto-loads `.env` into whichever command you pass into it. ie.
 `foreman run rails c` will load the correct `DATABASE_URL`. An example of what your `.env` file should look like can be seen at `.env.sample`.
 
 Setup:
-```
+```sh
 cp .env.sample .env # Modify contents as needed
 bundle install # Install application's Ruby dependencies
 foreman run rake db:create # Creates application database
@@ -25,23 +22,28 @@ foreman run rake db:migrate # Runs pending migration against application databas
 foreman start # Parse Procfile and Runs the commands
 ```
 
-## Production Environment
+Further Reading:
+- https://devcenter.heroku.com/articles/heroku-local
+- http://12factor.net
 
-https://devcenter.heroku.com/articles/getting-started-with-rails4
+## Production Environment
 
 This application is currently deployed to Heroku. It uses `heroku-buildpack-apt` to install COIN-OR CBC onto Heroku's Cedar runtime when the application is deployed.
 
 To deploy, add the Heroku git repository as a remote:
-```
+```sh
 git remote add heroku <git repo here>
 ```
 
 And push the master branch to the Heroku remote:
-```
+```sh
 git push heroku master
 ```
 
 The application will be built and deployed.
+
+Further Reading:
+- https://devcenter.heroku.com/articles/getting-started-with-rails4
 
 ## Modifying the Application For Future Terms
 
